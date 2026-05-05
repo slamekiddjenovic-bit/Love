@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Message For You 💕</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #1a1a2e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 48px;
+      color: #ff6b9d;
+      text-shadow: 0 0 20px #ff6b9d, 0 0 40px #ff6b9d;
+      animation: glow 2s ease-in-out infinite alternate;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 26px;
+      color: #ffd6e7;
+      margin-top: 10px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .emoji {
+      font-size: 60px;
+      display: block;
+      margin-bottom: 20px;
+      animation: bounce 1.5s infinite;
+    }
+
+    .message-box {
+      background: rgba(255, 107, 157, 0.1);
+      border: 2px solid #ff6b9d;
+      border-radius: 20px;
+      padding: 40px 60px;
+      box-shadow: 0 0 30px rgba(255, 107, 157, 0.4);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .btn {
+      margin-top: 30px;
+      padding: 12px 30px;
+      font-size: 18px;
+      background: linear-gradient(135deg, #ff6b9d, #ff8fab);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 107, 157, 0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 20px rgba(255, 107, 157, 0.7);
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6b9d, 0 0 20px #ff6b9d; }
+      to   { text-shadow: 0 0 30px #ff6b9d, 0 0 60px #ff6b9d, 0 0 80px #ff6b9d; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-15px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translateY(100vh) scale(1); }
+      100% { opacity: 0; transform: translateY(-10vh) scale(1.5); }
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <script>
+    for (let i = 0; i < 80; i++) {
+      const star = document.createElement('div');
+      star.classList.add('star');
+      star.style.left = Math.random() * 100 + 'vw';
+      star.style.top = Math.random() * 100 + 'vh';
+      star.style.animationDelay = Math.random() * 3 + 's';
+      document.body.appendChild(star);
+    }
+  </script>
+
+  <div class="container">
+    <div class="message-box">
+      <span class="emoji">💖</span>
+      <h1>I Love You, Precious</h1>
+      <p>Have a wonderful & amazing day! 🌸</p>
+      <p style="font-size:18px; color:#ffb3c6; margin-top:10px;">
+        You are so special and so loved 💕
+      </p>
+      <button class="btn" onclick="sendLove()">Send More Love 💝</button>
+    </div>
+  </div>
+
+  <script>
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = ['💖', '💕', '💗', '💓', '❤️'][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+      heart.style.fontSize = (Math.random() * 20 + 16) + 'px';
+      heart.style.animationDelay = Math.random() * 2 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 600);
+
+    function sendLove() {
+      for (let i = 0; i < 20; i++) {
+        setTimeout(createHeart, i * 100);
+      }
+      alert("💖 Sending all my love to you, Precious! Have the BEST day ever! 🌸");
+    }
+  </script>
+
+</body>
+</html>
